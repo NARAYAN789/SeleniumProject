@@ -16,3 +16,16 @@ jobs:
         run: |
           ls ${{ github.workspace }}
       - run: echo "🍏 This job's status is ${{ job.status }}."
+
+      # Generate HTML report with the Surefire Report plugin
+      - name: Generate Surefire HTML report
+        # produces target/site/surefire-report.html
+        run: mvn -B surefire-report:report
+ 
+      # Upload the HTML report
+      - name: Upload surefire HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-html
+          path: target/site/surefire-report.html
